@@ -9,9 +9,9 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["RutaCarpeta","Ventas","Cliente","Producto","Tienda","Presupuesto","fxMesAFecha","Maestros","Calendario"]
+annotation PBI_QueryOrder = ["RutaCarpeta","Ventas","Cliente","Producto","Tienda","Presupuesto","fxMesAFecha","Maestros","Calendario","_Medidas"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","DaxQueryView_Desktop","TMDLView_Desktop"]
 
 ref table Ventas
 ref table Cliente
@@ -19,6 +19,7 @@ ref table Producto
 ref table Tienda
 ref table Presupuesto
 ref table Calendario
+ref table _Medidas
 
 ref cultureInfo en-US
 

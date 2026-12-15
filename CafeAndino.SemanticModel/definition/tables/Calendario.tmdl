@@ -1,8 +1,10 @@
 table Calendario
 	lineageTag: c292bdb2-73a1-48b5-a81d-6c7ad21b0e2f
+	dataCategory: Time
 
 	column Fecha
 		dataType: dateTime
+		isKey
 		formatString: Long Date
 		lineageTag: 3df16da6-0bdf-4851-a0af-984ab596e744
 		summarizeBy: none
@@ -28,6 +30,8 @@ table Calendario
 		summarizeBy: sum
 		sourceColumn: MesNum
 
+		changedProperty = SortByColumn
+
 		annotation SummarizationSetBy = Automatic
 
 	column Mes
@@ -35,6 +39,9 @@ table Calendario
 		lineageTag: 62ca7083-e66b-4170-a617-60eb658ba2d4
 		summarizeBy: none
 		sourceColumn: Mes
+		sortByColumn: MesNum
+
+		changedProperty = SortByColumn
 
 		annotation SummarizationSetBy = Automatic
 

@@ -1,0 +1,56 @@
+// Welcome to DAX query view! Learn more about DAX queries at https://aka.ms/dax-queries.
+// Right-click on tables, columns, or measures in the data pane to access quick queries, or ask Copilot for help writing DAX.
+
+// Select "Run" to try this sample DAX query.
+DEFINE
+    MEASURE '_Medidas'[Ventas] = SUM ( Ventas[Importe] )
+    MEASURE '_Medidas'[Costo] = SUMX ( Ventas, Ventas[Cantidad] * RELATED ( Producto[CostoUnitario] ) )
+    MEASURE '_Medidas'[Margen] = [Ventas] - [Costo]
+    MEASURE '_Medidas'[Margen %] = DIVIDE ( [Margen], [Ventas] )
+    MEASURE '_Medidas'[N Pedidos] = COUNTROWS ( Ventas )
+    MEASURE '_Medidas'[Ticket Promedio] = DIVIDE ( [Ventas], [N Pedidos] )
+    MEASURE '_Medidas'[% del Total] = DIVIDE ( [Ventas], CALCULATE ( [Ventas], REMOVEFILTERS ( Producto ) ) )
+    MEASURE '_Medidas'[Ventas AA] = CALCULATE ( [Ventas], SAMEPERIODLASTYEAR ( Calendario[Fecha] ) )
+    MEASURE '_Medidas'[Var % AA] = DIVIDE ( [Ventas] - [Ventas AA], [Ventas AA] )
+    MEASURE '_Medidas'[Ventas YTD] = TOTALYTD ( [Ventas], Calendario[Fecha] )
+    MEASURE '_Medidas'[Ventas MM3] =
+        VAR UltimaFecha = MAX ( Calendario[Fecha] )
+        VAR Periodo = DATESINPERIOD ( Calendario[Fecha], UltimaFecha, -3, MONTH )
+        RETURN CALCULATE ( AVERAGEX ( VALUES ( Calendario[AñoMes] ), [Ventas] ), Periodo )
+    MEASURE '_Medidas'[Ventas por Envío] =
+        CALCULATE ( [Ventas], USERELATIONSHIP ( Ventas[FechaEnvio], Calendario[Fecha] ) )
+    MEASURE '_Medidas'[Pedidos sin Enviar] = CALCULATE ( [N Pedidos], ISBLANK ( Ventas[FechaEnvio] ) )
+    MEASURE '_Medidas'[Presupuesto] = IF ( ISFILTERED ( Producto ), BLANK (), SUM ( Presupuesto[Monto] ) )
+    MEASURE '_Medidas'[Cumplimiento %] = DIVIDE ( [Ventas], [Presupuesto] )
+    MEASURE '_Medidas'[Ranking Producto] =
+        IF ( ISINSCOPE ( Producto[Producto] ), RANKX ( ALL ( Producto[Producto] ), [Ventas] ) )
+    MEASURE '_Medidas'[Clientes Activos] = DISTINCTCOUNT ( Ventas[IdCliente] )
+    MEASURE '_Medidas'[Clientes Nuevos] =
+        VAR FechaInicio = MIN ( Calendario[Fecha] )
+        VAR ClientesPeriodo = VALUES ( Ventas[IdCliente] )
+        VAR ClientesPrevios =
+            CALCULATETABLE ( VALUES ( Ventas[IdCliente] ), REMOVEFILTERS ( Calendario ), Calendario[Fecha] < FechaInicio )
+        RETURN COUNTROWS ( EXCEPT ( ClientesPeriodo, ClientesPrevios ) )
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    Calendario[Año],
+    "Ventas", [Ventas], "Costo", [Costo], "Margen %", [Margen %],
+    "Ventas AA", [Ventas AA], "Var % AA", [Var % AA],
+    "Presupuesto", [Presupuesto], "Cumplimiento %", [Cumplimiento %],
+    "Clientes Activos", [Clientes Activos], "Clientes Nuevos", [Clientes Nuevos],
+    "Pedidos sin Enviar", [Pedidos sin Enviar]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    Calendario[AñoMes], TREATAS ( { 2026 }, Calendario[Año] ),
+    "Ventas", [Ventas], "YTD", [Ventas YTD], "MM3", [Ventas MM3], "Por Envío", [Ventas por Envío]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS (
+    Producto[Producto], TREATAS ( { 2026 }, Calendario[Año] ),
+    "Ventas", [Ventas], "Ranking", [Ranking Producto]
+)
+ORDER BY [Ranking]

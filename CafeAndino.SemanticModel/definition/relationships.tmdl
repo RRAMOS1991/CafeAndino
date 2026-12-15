@@ -14,8 +14,16 @@ relationship AutoDetected_f37f96f7-3700-49ba-9027-db7bfbabf482
 	fromColumn: Presupuesto.IdTienda
 	toColumn: Tienda.IdTienda
 
-relationship AutoDetected_314571e4-56f0-4498-9862-26fa298067d0
+relationship f396ca38-0edc-dd77-8338-98a9dfcce80d
+	fromColumn: Ventas.FechaPedido
+	toColumn: Calendario.Fecha
+
+relationship 67147d20-e258-6d20-6c72-bb70e8862ba0
 	isActive: false
-	fromColumn: Cliente.Ciudad
-	toColumn: Tienda.Ciudad
+	fromColumn: Ventas.FechaEnvio
+	toColumn: Calendario.Fecha
+
+relationship 1e6e934e-483a-d35a-a9c3-860294774fa4
+	fromColumn: Presupuesto.Mes
+	toColumn: Calendario.Fecha
 

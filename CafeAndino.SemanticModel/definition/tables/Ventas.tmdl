@@ -12,10 +12,13 @@ table Ventas
 
 	column FechaPedido
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: 100216dc-8841-49f8-a20d-ce2dd654ead6
 		summarizeBy: none
 		sourceColumn: FechaPedido
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -23,10 +26,13 @@ table Ventas
 
 	column FechaEnvio
 		dataType: dateTime
+		isHidden
 		formatString: Long Date
 		lineageTag: b8003070-4d2c-4a65-916a-4a604d34c6ea
 		summarizeBy: none
 		sourceColumn: FechaEnvio
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -34,42 +40,57 @@ table Ventas
 
 	column IdCliente
 		dataType: string
+		isHidden
 		lineageTag: 678221d6-d744-482c-8171-ce7081296293
 		summarizeBy: none
 		sourceColumn: IdCliente
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column IdProducto
 		dataType: string
+		isHidden
 		lineageTag: c9052d65-eec1-4d06-b649-a25e9bf79b75
 		summarizeBy: none
 		sourceColumn: IdProducto
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column IdTienda
 		dataType: string
+		isHidden
 		lineageTag: 32c2076f-caa5-4dae-b00c-4d4196bb7f93
 		summarizeBy: none
 		sourceColumn: IdTienda
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
 	column Cantidad
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 87c64cfb-04e3-4518-bd57-8e355adbd7b7
 		summarizeBy: sum
 		sourceColumn: Cantidad
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column PrecioUnitario
 		dataType: double
+		isHidden
 		lineageTag: 4f204696-9262-4376-92e9-ac777eac60db
 		summarizeBy: sum
 		sourceColumn: PrecioUnitario
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -77,9 +98,12 @@ table Ventas
 
 	column Descuento
 		dataType: double
+		isHidden
 		lineageTag: 983dcce7-ba0e-4f97-9362-77f3ae018996
 		summarizeBy: sum
 		sourceColumn: Descuento
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -87,9 +111,12 @@ table Ventas
 
 	column Importe
 		dataType: double
+		isHidden
 		lineageTag: 7a98e32e-c912-4d4b-b652-3141b804477f
 		summarizeBy: sum
 		sourceColumn: Importe
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

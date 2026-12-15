@@ -1,0 +1,105 @@
+table _Medidas
+	lineageTag: 631b4c50-8b6e-491a-a01a-52cf64caded2
+
+	measure Ventas = SUM ( Ventas[Importe] )
+		formatString: #,0.00
+		lineageTag: c9d0c27e-7490-4c21-86db-66cb63753be0
+
+	measure Costo = SUMX ( Ventas, Ventas[Cantidad] * RELATED ( Producto[CostoUnitario] ) )
+		formatString: #,0.00
+		lineageTag: 07cc220c-b8ae-4ecc-8d5f-8aeb007ed70a
+
+	measure Margen = [Ventas] - [Costo]
+		formatString: #,0.00
+		lineageTag: 4b7bbff2-b4e5-4612-92c6-75cb396085f7
+
+	measure 'Margen %' = DIVIDE ( [Margen], [Ventas] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5b2ff046-7d91-4544-93e4-94e1fa8f0d36
+
+	measure 'N Pedidos' = COUNTROWS ( Ventas )
+		formatString: 0
+		lineageTag: 21558e12-aae0-420a-b2b0-1fdeefe406bd
+
+	measure 'Ticket Promedio' = DIVIDE ( [Ventas], [N Pedidos] )
+		formatString: #,0.00
+		lineageTag: b0cf8f0c-1e18-45d3-ba01-4d513cd5d2b0
+
+	measure '% del Total' = DIVIDE ( [Ventas], CALCULATE ( [Ventas], REMOVEFILTERS ( Producto ) ) )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: becc7d03-b0bf-4a29-8257-7aa3fa20af6e
+
+	measure 'Ventas AA' = CALCULATE ( [Ventas], SAMEPERIODLASTYEAR ( Calendario[Fecha] ) )
+		formatString: #,0.00
+		lineageTag: ebbe0fc0-71fd-4478-a936-eaebec49e506
+
+	measure 'Var % AA' = DIVIDE ( [Ventas] - [Ventas AA], [Ventas AA] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 927daf03-9d86-4a6f-b9e9-14526ac7d6fa
+
+	measure 'Ventas YTD' = TOTALYTD ( [Ventas], Calendario[Fecha] )
+		formatString: #,0.00
+		lineageTag: 34530532-c9ff-48d4-9953-dae9251102d3
+
+	measure 'Ventas MM3' = ```
+			
+			        VAR UltimaFecha = MAX ( Calendario[Fecha] )
+			        VAR Periodo = DATESINPERIOD ( Calendario[Fecha], UltimaFecha, -3, MONTH )
+			        RETURN CALCULATE ( AVERAGEX ( VALUES ( Calendario[AñoMes] ), [Ventas] ), Periodo )
+			```
+		formatString: #,0.00
+		lineageTag: fcf23098-94e8-4c38-be3b-b40b07b28b5d
+
+	measure 'Ventas por Envío' = ```
+			
+			        CALCULATE ( [Ventas], USERELATIONSHIP ( Ventas[FechaEnvio], Calendario[Fecha] ) )
+			```
+		formatString: #,0.00
+		lineageTag: 0b7604f9-04ca-4bac-8fb0-cf4700425b11
+
+	measure 'Pedidos sin Enviar' = CALCULATE ( [N Pedidos], ISBLANK ( Ventas[FechaEnvio] ) )
+		formatString: 0
+		lineageTag: 28f0615d-af70-4433-8ede-cab3f26971dd
+
+	measure Presupuesto = IF ( ISFILTERED ( Producto ), BLANK (), SUM ( Presupuesto[Monto] ) )
+		formatString: #,0.00
+		lineageTag: e279a555-baec-4f90-be9d-dca606cf33b3
+
+	measure 'Cumplimiento %' = DIVIDE ( [Ventas], [Presupuesto] )
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 5f603402-8f57-4711-a2f4-44b6c2f4df8a
+
+	measure 'Ranking Producto' = ```
+			
+			        IF ( ISINSCOPE ( Producto[Producto] ), RANKX ( ALL ( Producto[Producto] ), [Ventas] ) )
+			```
+		formatString: 0
+		lineageTag: f7710373-f722-4eaf-a1ec-f4e3e499a703
+
+	measure 'Clientes Activos' = DISTINCTCOUNT ( Ventas[IdCliente] )
+		formatString: 0
+		lineageTag: 374cd167-0564-4a64-a03e-4262df2b7b07
+
+	measure 'Clientes Nuevos' = ```
+			
+			        VAR FechaInicio = MIN ( Calendario[Fecha] )
+			        VAR ClientesPeriodo = VALUES ( Ventas[IdCliente] )
+			        VAR ClientesPrevios =
+			            CALCULATETABLE ( VALUES ( Ventas[IdCliente] ), REMOVEFILTERS ( Calendario ), Calendario[Fecha] < FechaInicio )
+			        RETURN COUNTROWS ( EXCEPT ( ClientesPeriodo, ClientesPrevios ) )
+			```
+		formatString: 0
+		lineageTag: 72817d42-fc50-4e8c-a1c6-e415f4569dac
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+
