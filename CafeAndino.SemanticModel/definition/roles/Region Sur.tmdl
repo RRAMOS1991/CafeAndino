@@ -1,0 +1,7 @@
+role 'Region Sur'
+	modelPermission: read
+
+	tablePermission Tienda = [Region] == "Sur"
+
+	annotation PBI_Id = 0b9c4b2936cc4c559b759b1bbb896d3c
+

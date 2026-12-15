@@ -1,0 +1,41 @@
+createOrReplace
+
+	table 'Inteligencia de tiempo'
+		lineageTag: 0509272c-1376-4f2c-b9df-f75d433656af
+
+		calculationGroup
+
+			calculationItem Actual = SELECTEDMEASURE()
+			
+			calculationItem YTD = CALCULATE ( SELECTEDMEASURE (), DATESYTD ( Calendario[Fecha] ) )
+
+			calculationItem AA = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Calendario[Fecha] ) )
+
+			calculationItem 'Var % AA' =
+					VAR Actual = SELECTEDMEASURE ()
+					VAR AA = CALCULATE ( SELECTEDMEASURE (), SAMEPERIODLASTYEAR ( Calendario[Fecha] ) )
+					RETURN DIVIDE ( Actual - AA, AA )
+
+				formatStringDefinition = "0.00%"
+
+		column Calculo
+			dataType: string
+			lineageTag: 60f0e6c6-9bb0-42f5-82c1-85a717ec83ed
+			summarizeBy: none
+			sourceColumn: Name
+			sortByColumn: Ordinal
+
+			annotation SummarizationSetBy = Automatic
+
+		column Ordinal
+			dataType: int64
+			formatString: 0
+			lineageTag: ec124ec3-db0a-40f5-b4cb-9a524d82a862
+			summarizeBy: sum
+			sourceColumn: Ordinal
+
+			annotation SummarizationSetBy = Automatic
+
+		partition 'Inteligencia de tiempo' = calculationGroup
+			mode: import
+
