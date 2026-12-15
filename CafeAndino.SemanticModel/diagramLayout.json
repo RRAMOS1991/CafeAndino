@@ -1,0 +1,97 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1084.7293859285162,
+            "y": 246.39726319087276
+          },
+          "nodeIndex": "Calendario",
+          "nodeLineageTag": "c292bdb2-73a1-48b5-a81d-6c7ad21b0e2f",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 850.72938592851619,
+            "y": 264.54369323407337
+          },
+          "nodeIndex": "Presupuesto",
+          "nodeLineageTag": "51a4c9e9-773f-4333-ad6e-13b8424e3738",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -50
+          },
+          "nodeIndex": "Ventas",
+          "nodeLineageTag": "f2348ba0-e32f-4715-820e-3fe7f2fd4eae",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 579.55872976377316,
+            "y": 466.79452638174541
+          },
+          "nodeIndex": "Cliente",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 295.21600308340749,
+            "y": 302.80375621483824
+          },
+          "nodeIndex": "Producto",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 511.38260736630286,
+            "y": 50.499806384400017
+          },
+          "nodeIndex": "Tienda",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

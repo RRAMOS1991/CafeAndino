@@ -1,0 +1,64 @@
+table Producto
+	lineageTag: dde0334e-4d7d-4877-9bf4-7416d9dab75c
+
+	column IdProducto
+		dataType: string
+		lineageTag: 029e0e51-ad8d-4dfe-ac2d-12294bf0331f
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Producto
+		dataType: string
+		lineageTag: 1a7712fa-e996-4475-8cdb-ac05b68f4be4
+		summarizeBy: none
+		sourceColumn: Producto
+
+		annotation SummarizationSetBy = Automatic
+
+	column Categoria
+		dataType: string
+		lineageTag: 236f864f-699a-448f-adb7-94c70a653922
+		summarizeBy: none
+		sourceColumn: Categoria
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostoUnitario
+		dataType: double
+		lineageTag: 52ba20e7-c51b-48b4-9f97-66009a6f2cc5
+		summarizeBy: none
+		sourceColumn: CostoUnitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PrecioLista
+		dataType: double
+		lineageTag: c484bf98-defa-4f6c-bae0-a4d97bf4b379
+		summarizeBy: none
+		sourceColumn: PrecioLista
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Producto = m
+		mode: import
+		source =
+				let
+				    Navigation = Maestros{[Item = "Productos", Kind = "Sheet"]}[Data],
+				    Limpio = Table.TransformColumns(Navigation, {
+				        {"Producto", Text.Trim, type text},
+				        {"Categoria", each Text.Proper(Text.Trim(_)), type text}}),
+				    Tipos = Table.TransformColumnTypes(Limpio,
+				        {{"IdProducto", type text}, {"CostoUnitario", type number}, {"PrecioLista", type number}})
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

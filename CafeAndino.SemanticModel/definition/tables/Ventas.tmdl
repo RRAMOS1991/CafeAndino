@@ -1,0 +1,122 @@
+table Ventas
+	lineageTag: f2348ba0-e32f-4715-820e-3fe7f2fd4eae
+
+	column IdVenta
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a9b7715-5a6e-4556-8426-7efe4d0ca442
+		summarizeBy: sum
+		sourceColumn: IdVenta
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaPedido
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 100216dc-8841-49f8-a20d-ce2dd654ead6
+		summarizeBy: none
+		sourceColumn: FechaPedido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column FechaEnvio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b8003070-4d2c-4a65-916a-4a604d34c6ea
+		summarizeBy: none
+		sourceColumn: FechaEnvio
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IdCliente
+		dataType: string
+		lineageTag: 678221d6-d744-482c-8171-ce7081296293
+		summarizeBy: none
+		sourceColumn: IdCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdProducto
+		dataType: string
+		lineageTag: c9052d65-eec1-4d06-b649-a25e9bf79b75
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+		annotation SummarizationSetBy = Automatic
+
+	column IdTienda
+		dataType: string
+		lineageTag: 32c2076f-caa5-4dae-b00c-4d4196bb7f93
+		summarizeBy: none
+		sourceColumn: IdTienda
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cantidad
+		dataType: int64
+		formatString: 0
+		lineageTag: 87c64cfb-04e3-4518-bd57-8e355adbd7b7
+		summarizeBy: sum
+		sourceColumn: Cantidad
+
+		annotation SummarizationSetBy = Automatic
+
+	column PrecioUnitario
+		dataType: double
+		lineageTag: 4f204696-9262-4376-92e9-ac777eac60db
+		summarizeBy: sum
+		sourceColumn: PrecioUnitario
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Descuento
+		dataType: double
+		lineageTag: 983dcce7-ba0e-4f97-9362-77f3ae018996
+		summarizeBy: sum
+		sourceColumn: Descuento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Importe
+		dataType: double
+		lineageTag: 7a98e32e-c912-4d4b-b652-3141b804477f
+		summarizeBy: sum
+		sourceColumn: Importe
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Ventas = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(RutaCarpeta & "ventas.csv"),
+				        [Delimiter = ";", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    TiposTexto = Table.TransformColumnTypes(Encabezados,
+				        {{"IdCliente", type text}, {"IdProducto", type text}, {"IdTienda", type text}}),
+				    VaciosANull = Table.ReplaceValue(TiposTexto, "", null, Replacer.ReplaceValue, {"FechaEnvio"}),
+				    TiposFecha = Table.TransformColumnTypes(VaciosANull,
+				        {{"FechaPedido", type date}, {"FechaEnvio", type date}}, "es-PE"),
+				    TiposNumero = Table.TransformColumnTypes(TiposFecha,
+				        {{"IdVenta", Int64.Type}, {"Cantidad", Int64.Type},
+				         {"PrecioUnitario", type number}, {"Descuento", type number}}, "en-US"),
+				    Importe = Table.AddColumn(TiposNumero, "Importe",
+				        each Number.Round([Cantidad] * [PrecioUnitario] * (1 - [Descuento]), 2, RoundingMode.AwayFromZero),
+				        type number)
+				in
+				    Importe
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

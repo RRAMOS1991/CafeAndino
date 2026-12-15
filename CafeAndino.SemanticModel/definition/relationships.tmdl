@@ -1,0 +1,21 @@
+relationship AutoDetected_5ada9821-5ba6-40f4-b7c7-4365d4f988da
+	fromColumn: Ventas.IdCliente
+	toColumn: Cliente.IdCliente
+
+relationship AutoDetected_628cf7bc-3cc4-4650-9156-532a3f7c1a33
+	fromColumn: Ventas.IdProducto
+	toColumn: Producto.IdProducto
+
+relationship AutoDetected_2ed0a730-e494-4110-b9d3-1833a6a6a53d
+	fromColumn: Ventas.IdTienda
+	toColumn: Tienda.IdTienda
+
+relationship AutoDetected_f37f96f7-3700-49ba-9027-db7bfbabf482
+	fromColumn: Presupuesto.IdTienda
+	toColumn: Tienda.IdTienda
+
+relationship AutoDetected_314571e4-56f0-4498-9862-26fa298067d0
+	isActive: false
+	fromColumn: Cliente.Ciudad
+	toColumn: Tienda.Ciudad
+

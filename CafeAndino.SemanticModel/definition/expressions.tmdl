@@ -1,0 +1,33 @@
+/// Carpeta de los archivos fuente
+expression RutaCarpeta = "C:\Users\renzo\Documents\Personal\Learning\PBI\CafeAndino\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 7661c555-07aa-4a65-9bd5-19548ef44c52
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression fxMesAFecha =
+		(mesTexto as text) as date =>
+		let
+		    Partes = Text.Split(mesTexto, "-"),
+		    Meses  = {"Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"},
+		    NumMes = List.PositionOf(Meses, Partes{0}) + 1
+		in
+		    #date(Number.From(Partes{1}), NumMes, 1)
+	lineageTag: db389432-f850-4001-bbdc-4fd48b606955
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression Maestros =
+		let
+		    Source = Excel.Workbook(File.Contents(RutaCarpeta & "maestros.xlsx"), true, true)
+		in
+		    Source
+	lineageTag: 61a39ebd-44c4-45fc-b83f-8eb9ddfac4ff
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

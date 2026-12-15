@@ -1,0 +1,62 @@
+table Cliente
+	lineageTag: b56a71fd-33e8-461a-afaf-dec190331e44
+
+	column IdCliente
+		dataType: string
+		lineageTag: 966f03bd-4771-4d48-943d-79e857200155
+		summarizeBy: none
+		sourceColumn: IdCliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cliente
+		dataType: string
+		lineageTag: 04825c3b-6862-4ad4-8143-2e33885b5b71
+		summarizeBy: none
+		sourceColumn: Cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segmento
+		dataType: string
+		lineageTag: a56c3168-d22c-446a-93b0-af6abf91f2fe
+		summarizeBy: none
+		sourceColumn: Segmento
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciudad
+		dataType: string
+		lineageTag: a337b47e-a791-437f-af53-6c639bbb4d37
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column FechaAlta
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 281cf692-0817-4497-8d69-8ef1e2b59541
+		summarizeBy: none
+		sourceColumn: FechaAlta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Cliente = m
+		mode: import
+		source =
+				let
+				    Navigation = Maestros{[Item = "Clientes", Kind = "Sheet"]}[Data],
+				    TiposTexto = Table.TransformColumnTypes(Navigation,
+				        {{"IdCliente", type text}, {"Cliente", type text}, {"Segmento", type text}, {"Ciudad", type text}}),
+				    TipoFecha = Table.TransformColumnTypes(TiposTexto, {{"FechaAlta", type date}}, "es-PE"),
+				    SinDuplicados = Table.Distinct(TipoFecha, {"IdCliente"})
+				in
+				    SinDuplicados
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

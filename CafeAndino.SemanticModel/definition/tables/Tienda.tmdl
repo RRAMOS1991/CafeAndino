@@ -1,0 +1,58 @@
+table Tienda
+	lineageTag: 47b7802d-168f-4817-8bd3-869c0859ad8e
+
+	column IdTienda
+		dataType: string
+		lineageTag: 855378fa-0419-4b8b-aa4c-9ffa2b3eacb1
+		summarizeBy: none
+		sourceColumn: IdTienda
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tienda
+		dataType: string
+		lineageTag: d2500a9f-be2e-4fed-8c97-58879169cf5a
+		summarizeBy: none
+		sourceColumn: Tienda
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ciudad
+		dataType: string
+		lineageTag: 11950842-67af-420f-9858-380bcc06518b
+		summarizeBy: none
+		sourceColumn: Ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 7544116d-85d0-4b42-a2ff-5116b72618f3
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column CorreoResponsable
+		dataType: string
+		lineageTag: 63c8f57b-8b13-41b3-b764-36168781bc59
+		summarizeBy: none
+		sourceColumn: CorreoResponsable
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Tienda = m
+		mode: import
+		source =
+				let
+				    Navigation = Maestros{[Item = "Tiendas", Kind = "Sheet"]}[Data],
+				    Tipos = Table.TransformColumnTypes(Navigation,
+				        {{"IdTienda", type text}, {"Tienda", type text}, {"Ciudad", type text},
+				         {"Region", type text}, {"CorreoResponsable", type text}})
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

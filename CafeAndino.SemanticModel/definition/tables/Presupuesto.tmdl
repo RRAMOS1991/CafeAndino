@@ -1,0 +1,48 @@
+table Presupuesto
+	lineageTag: 51a4c9e9-773f-4333-ad6e-13b8424e3738
+
+	column IdTienda
+		dataType: string
+		lineageTag: 8d2185e4-f2ba-4201-8c7d-814a2598d231
+		summarizeBy: none
+		sourceColumn: IdTienda
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 2403a580-8072-4b94-b5f9-817278734441
+		summarizeBy: none
+		sourceColumn: Mes
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Monto
+		dataType: double
+		lineageTag: a5410dea-a966-42c2-9f04-256a35a5faea
+		summarizeBy: sum
+		sourceColumn: Monto
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Presupuesto = m
+		mode: import
+		source =
+				let
+				    Navigation = Maestros{[Item = "Presupuesto", Kind = "Sheet"]}[Data],
+				    AnulaDinamizar = Table.UnpivotOtherColumns(Navigation, {"IdTienda"}, "MesTexto", "Monto"),
+				    Mes = Table.AddColumn(AnulaDinamizar, "Mes", each fxMesAFecha([MesTexto]), type date),
+				    Columnas = Table.SelectColumns(Mes, {"IdTienda", "Mes", "Monto"}),
+				    Tipos = Table.TransformColumnTypes(Columnas, {{"IdTienda", type text}, {"Monto", type number}})
+				in
+				    Tipos
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
